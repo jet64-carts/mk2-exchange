@@ -483,7 +483,7 @@ async function verdict(request: Request, env: Env, id: string): Promise<Response
   const object = await env.DISKS.head(`disks/${id}`);
   if (!/^[0-9a-f]{64}$/.test(builtSha) || !object || object.customMetadata?.rebuilt !== "1" ||
       object.size !== builtBytes) {
-    return fail("the check didn't finish");
+    return fail("our check broke: send it again");
   }
   if (!/^[A-Za-z0-9_-]{1,63}$/.test(name) || !oneLine(title, TITLE_CHARACTERS_MOST) || !KINDS.has(kind) ||
       !/^[0-9.]{1,15}$/.test(machine)) {

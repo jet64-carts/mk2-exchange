@@ -271,7 +271,7 @@ jq -cn --arg sha256 "$(sha256sum "$disk" | cut -c1-64)" --argjson check "$checke
   '{"ok": true, "sha256": $sha256, "rebuilt": {"sha256": $sha256, "bytes": 1}, "check": $check, "label": $picture}' \
   > "$OUT/verdict.json"
 said=$(VERDICT_FILE="$OUT/verdict.json" scripts/report.sh "$upload")
-check "a pass whose disk built afresh never came is a failure" test "$(state_of "$said")" = "failed the check didn't finish"
+check "a pass whose disk built afresh never came is a failure" test "$(state_of "$said")" = "failed our check broke: send it again"
 said=$(version 8 '{}')
 newest=$(field "$said" .id)
 check "a verdict with no sentence, as an older validator's, passes" test "$(state_of "$said")" = "waiting 4"
